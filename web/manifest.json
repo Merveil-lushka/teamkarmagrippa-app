@@ -1,23 +1,28 @@
 {
-    "name": "teamkarmagrippa_cloud",
-    "short_name": "teamkarmagrippa_cloud",
+    "name": "TeamKarmagrippa Cloud",
+    "short_name": "TeamKarmagrippa",
+    "id": "/",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "display_override": ["standalone", "minimal-ui"],
+    "background_color": "#00ADED",
+    "theme_color": "#00ADED",
+    "description": "Cloud d'entreprise TeamKarmagrippa : dossiers, documents, publications et chat d'équipe.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
             "src": "icons/Icon-192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-maskable-192.png",

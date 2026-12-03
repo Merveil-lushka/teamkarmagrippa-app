@@ -1,9 +1,7 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:pwa_install/pwa_install.dart';
+// import 'package:pwa_install/pwa_install.dart'; // 👈 Désactivé pour le test
 import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 import 'dashboard_screen.dart';
@@ -24,9 +22,10 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) PWAInstall().setup(installCallback: () {
-      print('PWA Install prompt affiché');
-    });
+    // 👇 Désactivé pour le test
+    // if (kIsWeb) PWAInstall().setup(installCallback: () {
+    //   print('PWA Install prompt affiché');
+    // });
   }
 
   @override
@@ -73,7 +72,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // 👇 LE NOUVEAU LOGO EST ICI
                     Image.asset(
                       'assets/images/iconelogo.png',
                       height: 120,
@@ -159,6 +157,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           : const Text('Se connecter'),
                     ),
                     const SizedBox(height: 24),
+                    
+                    // 👇 Bouton PWA commenté pour le test
+                    /*
                     if (kIsWeb)
                       OutlinedButton.icon(
                         onPressed: () {
@@ -176,6 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 16),
                         ),
                       ),
+                    */
                     const SizedBox(height: 24),
                     Text(
                       '© ${DateTime.now().year} TeamKarmagrippa',

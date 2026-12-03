@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -96,9 +94,8 @@ class _ChatScreenState extends State<ChatScreen> {
         }
 
         final path = platformFile.path;
-        final file = path != null ? File(path) : null;
         final fileBytes = await platformFile.readAsBytes();
-        await _api.sendMessageFile(file, fileBytes, platformFile.name);
+        await _api.sendMessageFile(path, fileBytes, platformFile.name);
         _loadMessages();
       }
     } catch (e) {

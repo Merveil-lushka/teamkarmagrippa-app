@@ -1,6 +1,5 @@
 
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
@@ -206,7 +205,7 @@ class ApiService {
   }
 
   Future<User> updateProfilePicture(
-    File? file,
+    String? filePath,
     Uint8List? fileBytes,
     String fileName,
   ) async {
@@ -227,11 +226,11 @@ class ApiService {
           contentType: _getMediaType(fileName),
         ),
       );
-    } else if (file != null) {
+    } else if (filePath != null) {
       request.files.add(
         await http.MultipartFile.fromPath(
           'profilePicture',
-          file.path,
+          filePath,
           filename: fileName,
           contentType: _getMediaType(fileName),
         ),
@@ -385,7 +384,7 @@ class ApiService {
   }
 
   Future<Document> uploadDocument({
-    File? file,
+    String? filePath,
     Uint8List? fileBytes,
     required String fileName,
     required String type,
@@ -424,11 +423,11 @@ class ApiService {
           contentType: mediaType,
         ),
       );
-    } else if (file != null) {
+    } else if (filePath != null) {
       request.files.add(
         await http.MultipartFile.fromPath(
           'fichier',
-          file.path,
+          filePath,
           filename: fileName,
           contentType: mediaType,
         ),
@@ -494,7 +493,7 @@ class ApiService {
 
   Future<void> updateDocument(
     String documentId, {
-    File? file,
+    String? filePath,
     Uint8List? fileBytes,
     String? fileName,
     String? nom,
@@ -523,11 +522,11 @@ class ApiService {
           contentType: _getMediaType(fileName),
         ),
       );
-    } else if (file != null && fileName != null) {
+    } else if (filePath != null && fileName != null) {
       request.files.add(
         await http.MultipartFile.fromPath(
           'fichier',
-          file.path,
+          filePath,
           filename: fileName,
           contentType: _getMediaType(fileName),
         ),
@@ -796,7 +795,7 @@ class ApiService {
   }
 
   Future<ChatMessage> sendMessageFile(
-    File? file,
+    String? filePath,
     Uint8List? fileBytes,
     String fileName,
   ) async {
@@ -809,14 +808,20 @@ class ApiService {
 
     if (fileBytes != null) {
       request.files.add(
-        http.MultipartFile.fromBytes('fichier', fileBytes, filename: fileName),
+        http.MultipartFile.fromBytes(
+          'fichier',
+          fileBytes,
+          filename: fileName,
+          contentType: _getMediaType(fileName),
+        ),
       );
-    } else if (file != null) {
+    } else if (filePath != null) {
       request.files.add(
         await http.MultipartFile.fromPath(
           'fichier',
-          file.path,
+          filePath,
           filename: fileName,
+          contentType: _getMediaType(fileName),
         ),
       );
     } else {

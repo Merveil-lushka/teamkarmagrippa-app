@@ -1,5 +1,3 @@
-import 'dart:io';
-import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -51,14 +49,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       
       // 👇 On lit les bytes manuellement
       final bytes = await platformFile.readAsBytes();
-      
-      File? file;
-      if (platformFile.path != null) file = File(platformFile.path!);
 
       setState(() => _isLoading = true);
       
-      // On passe bien 'file', 'bytes' et 'platformFile.name'
-      final updatedUser = await _api.updateProfilePicture(file, bytes, platformFile.name);
+      // On passe bien le chemin, les bytes et 'platformFile.name'
+      final updatedUser = await _api.updateProfilePicture(platformFile.path, bytes, platformFile.name);
       
       if (mounted) {
         context.read<AuthProvider>().updateUserData(updatedUser);

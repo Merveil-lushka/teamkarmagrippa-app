@@ -104,3 +104,8 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/iconelogo.png"
+  web:
+    generate: true
+    image_path: "assets/images/iconelogo.png"
+    background_color: "#00ADED"
+    theme_color: "#00ADED"

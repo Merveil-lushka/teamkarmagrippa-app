@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
@@ -21,7 +20,6 @@ class _EditDocumentScreenState extends State<EditDocumentScreen> {
   final ApiService _api = ApiService();
 
   Uint8List? _selectedFileBytes;
-  File? _selectedFile;
   String? _selectedFileName;
 
   late String _type;
@@ -72,7 +70,6 @@ class _EditDocumentScreenState extends State<EditDocumentScreen> {
         setState(() {
           _selectedFileName = files.first.name;
           _selectedFileBytes = bytes;
-          _selectedFile = null;
         });
       }
     } catch (e) {
@@ -87,7 +84,6 @@ class _EditDocumentScreenState extends State<EditDocumentScreen> {
     try {
       await _api.updateDocument(
         widget.document.id,
-        file: _selectedFile,
         fileBytes: _selectedFileBytes,
         fileName: _selectedFileName,
         nom: _nomController.text.trim(),
