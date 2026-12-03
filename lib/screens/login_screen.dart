@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-// import 'package:pwa_install/pwa_install.dart'; // 👈 Désactivé pour le test
+import 'package:pwa_install/pwa_install.dart'; // 👈 Réactivé
 import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 import 'dashboard_screen.dart';
@@ -22,10 +22,9 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    // 👇 Désactivé pour le test
-    // if (kIsWeb) PWAInstall().setup(installCallback: () {
-    //   print('PWA Install prompt affiché');
-    // });
+    if (kIsWeb) PWAInstall().setup(installCallback: () { // 👈 Réactivé
+      print('PWA Install prompt affiché');
+    });
   }
 
   @override
@@ -72,29 +71,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Image.asset(
-                      'assets/images/iconelogo.png',
-                      height: 120,
-                      fit: BoxFit.contain,
-                    ),
+                    Image.asset('assets/images/iconelogo.png', height: 120, fit: BoxFit.contain),
                     const SizedBox(height: 16),
                     Text(
                       'TeamKarmagrippa',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: isDark ? AppColors.primaryLight : AppColors.primary,
-                      ),
+                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: isDark ? AppColors.primaryLight : AppColors.primary),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Cloud d\'entreprise',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
-                      ),
+                      style: TextStyle(fontSize: 16, color: isDark ? Colors.grey.shade400 : Colors.grey.shade600),
                     ),
                     const SizedBox(height: 40),
 
@@ -102,14 +90,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       controller: _agentCodeController,
                       keyboardType: TextInputType.text,
                       textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Code Agent (ex: TK20260001)',
-                        prefixIcon: Icon(Icons.badge_outlined),
-                      ),
-                      validator: (v) {
-                        if (v == null || v.trim().isEmpty) return 'Code Agent requis';
-                        return null;
-                      },
+                      decoration: const InputDecoration(labelText: 'Code Agent (ex: TK20260001)', prefixIcon: Icon(Icons.badge_outlined)),
+                      validator: (v) => v == null || v.trim().isEmpty ? 'Code Agent requis' : null,
                     ),
                     const SizedBox(height: 16),
 
@@ -133,18 +115,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (auth.error != null)
                       Container(
                         padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.secondary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.secondary),
-                        ),
+                        decoration: BoxDecoration(color: AppColors.secondary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8), border: Border.all(color: AppColors.secondary)),
                         child: Row(
                           children: [
                             const Icon(Icons.error_outline, color: AppColors.secondary, size: 20),
                             const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(auth.error!, style: const TextStyle(color: AppColors.secondary, fontSize: 14)),
-                            ),
+                            Expanded(child: Text(auth.error!, style: const TextStyle(color: AppColors.secondary, fontSize: 14))),
                           ],
                         ),
                       ),
@@ -158,8 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 24),
                     
-                    // 👇 Bouton PWA commenté pour le test
-                    /*
+                    // 👇 BOUTON PWA RÉACTIVÉ
                     if (kIsWeb)
                       OutlinedButton.icon(
                         onPressed: () {
@@ -173,12 +148,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         icon: const Icon(Icons.download, color: AppColors.primary),
                         label: const Text('Installer l\'application sur cet appareil', style: TextStyle(color: AppColors.primary)),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                        ),
+                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
                       ),
-                    */
                     const SizedBox(height: 24),
+                    
                     Text(
                       '© ${DateTime.now().year} TeamKarmagrippa',
                       textAlign: TextAlign.center,
